@@ -1,16 +1,16 @@
 {
-  "name": "lpdfio/lpdf",
+  "name": "lpdfdev/lpdf",
   "description": "Lpdf PHP SDK: render PDF documents from XML or from code. With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD.",
   "type": "library",
   "keywords": ["pdf", "wasm", "xml", "document", "lpdf", "Factur-X", "ZUGFeRD"],
   "license": "proprietary",
-  "homepage": "https://lpdf.io",
+  "homepage": "https://lpdf.dev",
   "authors": [
-    {"name": "lpdf.io", "email": "support@lpdf.io", "homepage": "https://lpdf.io"}
+    {"name": "lpdf.dev", "email": "support@lpdf.dev", "homepage": "https://lpdf.dev"}
   ],
   "support": {
-    "source": "https://github.com/lpdfio/lpdf-php",
-    "issues": "https://github.com/lpdfio/lpdf/issues"
+    "source": "https://github.com/lpdfdev/lpdf-php",
+    "issues": "https://github.com/lpdfdev/lpdf/issues"
   },
   "require": {
     "php": ">=8.2",

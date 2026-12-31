@@ -152,19 +152,19 @@ final class SchemaTest extends TestCase
 
     public function testLinkAndSpanCarryHref(): void
     {
-        $link = $this->json(L::link(new LinkAttr(href: 'https://lpdf.io')));
-        $span = $this->json(L::span(new SpanAttr(href: 'https://lpdf.io'), ['x']));
+        $link = $this->json(L::link(new LinkAttr(href: 'https://lpdf.dev')));
+        $span = $this->json(L::span(new SpanAttr(href: 'https://lpdf.dev'), ['x']));
 
-        self::assertSame(['href' => 'https://lpdf.io'], $link['attrs']);
-        self::assertSame(['href' => 'https://lpdf.io'], $span['attrs']);
+        self::assertSame(['href' => 'https://lpdf.dev'], $link['attrs']);
+        self::assertSame(['href' => 'https://lpdf.dev'], $span['attrs']);
     }
 
     public function testFieldCarriesItsTypeAndNameAsAttributes(): void
     {
-        $json = $this->json(L::field(new FieldAttr(type: 'text', name: 'email', maxLen: 40, actionUrl: 'https://lpdf.io')));
+        $json = $this->json(L::field(new FieldAttr(type: 'text', name: 'email', maxLen: 40, actionUrl: 'https://lpdf.dev')));
 
         self::assertEquals(
-            ['type' => 'text', 'name' => 'email', 'max-len' => 40, 'action-url' => 'https://lpdf.io'],
+            ['type' => 'text', 'name' => 'email', 'max-len' => 40, 'action-url' => 'https://lpdf.dev'],
             $json['attrs'],
         );
     }
@@ -239,7 +239,7 @@ final class SchemaTest extends TestCase
                     L::column(new ColumnAttr(gap: '12pt'), [
                         L::text(new TextAttr(align: 'right', bold: true), ['Title']),
                         L::text(null, ['Body ', L::span(new SpanAttr(bold: true), ['bold']), ' text']),
-                        L::link(new LinkAttr(href: 'https://lpdf.io'), [L::text(null, ['link'])]),
+                        L::link(new LinkAttr(href: 'https://lpdf.dev'), [L::text(null, ['link'])]),
                     ]),
                 ]),
                 L::layer(new LayerAttr(page: 'each'), [

@@ -184,7 +184,7 @@ final class MemoryTest extends TestCase
         } catch (EngineException $e) {
             $this->assertSame(
                 'The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its '
-                . 'cap stopped it: please report it with the document at https://github.com/lpdfio/lpdf/issues.',
+                . 'cap stopped it: please report it with the document at https://github.com/lpdfdev/lpdf/issues.',
                 $e->getMessage(),
             );
             $this->assertStringContainsString($trap, (string) $e->getPrevious()?->getMessage());
@@ -217,7 +217,7 @@ final class MemoryTest extends TestCase
             } catch (EngineException $e) {
                 $this->assertSame(
                     "The engine crashed during the $work. This is a bug in Lpdf, or the $work ran out of memory before its "
-                    . "cap stopped it: please report it with $files at https://github.com/lpdfio/lpdf/issues.",
+                    . "cap stopped it: please report it with $files at https://github.com/lpdfdev/lpdf/issues.",
                     $e->getMessage(),
                 );
             }

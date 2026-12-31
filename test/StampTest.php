@@ -62,13 +62,13 @@ final class StampTest extends TestCase
         $this->assertSame(2, preg_match_all('#/Subtype\s*/Image#', substr($out, strlen($pdf))));
     }
 
-    public function testWithoutALicenseKeyEachStampedPageGetsTheAttributionLineLinkedToLpdfIo(): void
+    public function testWithoutALicenseKeyEachStampedPageGetsTheAttributionLineLinkedToLpdfDev(): void
     {
         $pdf = self::pdf(1);
         $out = (new PdfEngine())->stamp($pdf, [
             new StampAttr(image: self::png(10, 10), page: '1', anchor: 'center', width: '50pt', height: '50pt'),
         ]);
-        $this->assertStringContainsString('(https://lpdf.io)', substr($out, strlen($pdf)));
+        $this->assertStringContainsString('(https://lpdf.dev)', substr($out, strlen($pdf)));
     }
 
     public function testAPageThePdfDoesNotHaveIsAnEngineError(): void
