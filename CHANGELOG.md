@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.42.0 (core) — 2026-12-31
+### Names
+- **Breaking:** Lpdf has moved from lpdf.io to lpdf.dev, and from `lpdfio` to `lpdfdev`. Every package and the extension has a new name, listed below as the old name and the new one
+- The docs, the License and the support and license addresses (support@lpdf.dev, license@lpdf.dev) are on lpdf.dev. The code is in the `lpdfdev` organization on GitHub
+- The old packages stay at 0.41.0 and get no new versions. A last 0.41.1 of `lpdfio-lpdf` (PyPI), `io.lpdf:lpdf` (Maven Central) and `lpdfio.lpdf` (the extension) points to the new package, and `@lpdfio/lpdf` (npm) and `lpdfio/lpdf` (Packagist) are marked as replaced by it
+
+### SDKs
+- **Breaking:** JavaScript: `@lpdfio/lpdf` is now `@lpdfdev/lpdf`. Run `npm install @lpdfdev/lpdf`, and change the imports and the `npx` command to the new name
+- **Breaking:** Python: `lpdfio-lpdf` is now `lpdf`. Run `pip install lpdf`. The module is still `lpdf`, so only the requirement changes
+- **Breaking:** PHP: `lpdfio/lpdf` is now `lpdfdev/lpdf`. Run `composer require lpdfdev/lpdf`. The `Lpdf` namespace is unchanged
+- **Breaking:** Java: `io.lpdf:lpdf` is now `dev.lpdf:lpdf`, and the package `io.lpdf` is now `dev.lpdf`. Change the dependency, and every `import io.lpdf` to `import dev.lpdf`
+- .NET: no change. The package is still `Lpdf` on NuGet, with the same namespaces
+
+### VS Code extension
+- **Breaking:** `lpdfio.lpdf` is now `lpdfdev.lpdf`, on the VS Code Marketplace and on Open VSX. Updating `lpdfio.lpdf` installs it
+
+### Agent skill
+- The agent skill installs from [lpdfdev/lpdf-skills](https://github.com/lpdfdev/lpdf-skills) with `gh skill install lpdfdev/lpdf-skills lpdf` or `npx skills add lpdfdev/lpdf-skills --skill lpdf`, and names the new packages and lpdf.dev in what it writes
+
+### PDF output
+- The attribution link of a PDF rendered without a license key points to lpdf.dev, and the PDF's producer reads `Lpdf (lpdf.dev)`. A PDF rendered by 0.42.0 differs from one rendered by 0.41.0 in those two places, and in the XMP metadata of PDF/A, PDF/UA, PDF/X and Factur-X files, which repeats the producer, so a test that compares a PDF's bytes with an earlier render needs a new baseline
+
+### License
+- Lpdf is now under the [Lpdf License of 2026-12-31](https://lpdf.dev/license/2026-12-31/). It names lpdf.dev and its addresses, and says that a person who agrees to the License for an organization represents that they have the authority to bind it, and that "you" is then that organization
+
 ## v0.41.0 (core) — 2026-12-29
 ### Agent skill
 - An agent skill teaches AI coding agents, such as Claude Code, Codex, Cursor and GitHub Copilot, to write Lpdf documents: the agent writes the XML, renders it, looks at every page of the PDF and fixes what it finds, then renders the document from the app with the SDK of its language. It installs from [lpdfio/lpdf-skills](https://github.com/lpdfio/lpdf-skills) with `gh skill install lpdfio/lpdf-skills lpdf` or `npx skills add lpdfio/lpdf-skills --skill lpdf`, and each release sends it there
