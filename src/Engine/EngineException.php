@@ -42,7 +42,7 @@ final class EngineException extends \RuntimeException
         };
         return new self(
             "The engine crashed during the $work. This is a bug in Lpdf, or the $work ran out of memory before its "
-            . "cap stopped it: please report it with $files at https://github.com/lpdfio/lpdf/issues.",
+            . "cap stopped it: please report it with $files at https://github.com/lpdfdev/lpdf/issues.",
             0,
             $cause,
         );

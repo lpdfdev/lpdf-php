@@ -68,7 +68,7 @@ final class StampTest extends TestCase
         $out = (new PdfEngine())->stamp($pdf, [
             new StampAttr(image: self::png(10, 10), page: '1', anchor: 'center', width: '50pt', height: '50pt'),
         ]);
-        $this->assertStringContainsString('(https://lpdf.io)', substr($out, strlen($pdf)));
+        $this->assertStringContainsString('(https://lpdf.dev)', substr($out, strlen($pdf)));
     }
 
     public function testAPageThePdfDoesNotHaveIsAnEngineError(): void

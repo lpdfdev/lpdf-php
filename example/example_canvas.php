@@ -179,7 +179,7 @@ $section1 = L::section(new SectionAttr(size: 'A4'), [
         L::line(new LineAttr(x1: '28pt', y1: '808pt', x2: '567pt', y2: '808pt', stroke: '#cccccc', strokeWidth: '0.5pt')),
         L::textAt(
             new TextAtAttr(x: '28pt', y: '818pt', font: 'Helvetica', fontSize: '9pt', color: '#aaaaaa'),
-            ['generated with lpdf.io'],
+            ['generated with lpdf.dev'],
         ),
 
     ]),
@@ -206,7 +206,7 @@ $section1 = L::section(new SectionAttr(size: 'A4'), [
 // ── Assemble & render ─────────────────────────────────────────────────────────
 
 $doc = L::document(
-    new DocumentAttr(meta: new DocumentMeta(title: 'lpdf Layer Primitives', author: 'lpdf.io')),
+    new DocumentAttr(meta: new DocumentMeta(title: 'lpdf Layer Primitives', author: 'lpdf.dev')),
     [$section1],
 );
 

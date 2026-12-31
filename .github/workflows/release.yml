@@ -50,10 +50,10 @@ jobs:
           fi
 
           # The newest RC of this version on the commit being released that has a green run here.
-          RELEASE_SHA=$(gh api "repos/lpdfio/lpdf/commits/$CORE_TAG" --jq .sha)
+          RELEASE_SHA=$(gh api "repos/lpdfdev/lpdf/commits/$CORE_TAG" --jq .sha)
           RC_TAG=""
-          for RC in $(gh api "repos/lpdfio/lpdf/git/matching-refs/tags/${CORE_TAG}-rc." --jq '.[].ref | ltrimstr("refs/tags/")' | sort -V -r); do
-            [ "$(gh api "repos/lpdfio/lpdf/commits/$RC" --jq .sha)" = "$RELEASE_SHA" ] || continue
+          for RC in $(gh api "repos/lpdfdev/lpdf/git/matching-refs/tags/${CORE_TAG}-rc." --jq '.[].ref | ltrimstr("refs/tags/")' | sort -V -r); do
+            [ "$(gh api "repos/lpdfdev/lpdf/commits/$RC" --jq .sha)" = "$RELEASE_SHA" ] || continue
             RC_SHA=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow rc.yml --event repository_dispatch --status success --limit 100 \
               --json displayTitle,headSha | jq -r --arg title "RC $RC:" 'map(select(.displayTitle | startswith($title))) | .[0].headSha // empty')
             if [ -n "$RC_SHA" ]; then RC_TAG=$RC; break; fi
@@ -87,7 +87,7 @@ jobs:
             DOWNLOADED=""
             for attempt in 1 2 3; do
               gh release download "$CORE_TAG" \
-                --repo lpdfio/lpdf \
+                --repo lpdfdev/lpdf \
                 --pattern "$(basename "$file")" \
                 --dir "resources/$(dirname "$file")" \
                 --clobber && DOWNLOADED=1 && break
@@ -95,7 +95,7 @@ jobs:
               sleep 10
             done
             # No fallback to the latest core: vX.Y.Z must ship engine vX.Y.0
-            # (var/VERSIONING.md in lpdfio/lpdf). ci.yml keeps its fallback.
+            # (var/VERSIONING.md in lpdfdev/lpdf). ci.yml keeps its fallback.
             # The flag matters here: the engine's files are tracked in git,
             # so a file exists even when its download failed.
             if [ -z "$DOWNLOADED" ]; then
@@ -138,7 +138,7 @@ jobs:
 
       # ── Fetch test fixtures and snapshots from core ──────────────────────────
       # The fixture XML files and golden SHA-256 snapshots live in the core
-      # monorepo (lpdfio/lpdf).  Sparse-clone only those two directories so
+      # monorepo (lpdfdev/lpdf).  Sparse-clone only those two directories so
       # that snapshot tests can actually run in this adapter's CI.
       # Cloned at CORE_TAG, the engine this release ships, so the snapshots
       # match it even after core's main has moved on (e.g. between an RC and
@@ -147,7 +147,7 @@ jobs:
       - name: Fetch test fixtures, snapshots and assets from core
         run: |
           git clone --depth 1 --branch "$CORE_TAG" --filter=blob:none --sparse \
-            https://github.com/lpdfio/lpdf.git _core
+            https://github.com/lpdfdev/lpdf.git _core
           git -C _core sparse-checkout set test/fixtures test/snapshots test/assets
           mkdir -p test/fixtures test/snapshots test/assets
           cp -r _core/test/fixtures/. test/fixtures/
@@ -203,7 +203,7 @@ jobs:
             # Core cascade. Nobody types notes on this path — nobody can — so
             # copy core's verbatim. Core publishes its release before
             # dispatching, so the body is always readable by now.
-            BODY=$(gh release view "$CORE_TAG" --repo lpdfio/lpdf --json body -q .body | tr -d '\r')
+            BODY=$(gh release view "$CORE_TAG" --repo lpdfdev/lpdf --json body -q .body | tr -d '\r')
             HEADER="## $ADAPTER_TAG (core) — $(date -u +%F)"
           else
             # Adapter-only patch: the notes typed on this repo's own release.
@@ -327,7 +327,7 @@ jobs:
           PACKAGIST_USERNAME: ${{ vars.PACKAGIST_USERNAME }}
           PACKAGIST_API_TOKEN: ${{ secrets.PACKAGIST_API_TOKEN }}
         run: |
-          MANUAL="Press Update on https://packagist.org/packages/lpdfio/lpdf"
+          MANUAL="Press Update on https://packagist.org/packages/lpdfdev/lpdf"
           if [ -z "$PACKAGIST_USERNAME" ] || [ -z "$PACKAGIST_API_TOKEN" ]; then
             echo "::warning::Packagist not notified: set the PACKAGIST_USERNAME variable and the PACKAGIST_API_TOKEN secret. $MANUAL"
             exit 0
@@ -338,7 +338,7 @@ jobs:
             -H 'Content-Type: application/json' \
             -H "Authorization: Bearer $PACKAGIST_USERNAME:$PACKAGIST_API_TOKEN" \
             https://packagist.org/api/update-package \
-            -d '{"repository":"https://github.com/lpdfio/lpdf-php"}' || true)
+            -d '{"repository":"https://github.com/lpdfdev/lpdf-php"}' || true)
           case "$STATUS" in
             2??) echo "Packagist accepted the update ($STATUS): $(cat "$RESPONSE")" ;;
             *)   BODY=$(tr -d '\r\n' < "$RESPONSE" | head -c 300)
