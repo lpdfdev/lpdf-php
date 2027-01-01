@@ -8,13 +8,13 @@
 
 ### SDKs
 - **Breaking:** JavaScript: `@lpdfio/lpdf` is now `@lpdfdev/lpdf`. Run `npm install @lpdfdev/lpdf`, and change the imports and the `npx` command to the new name
-- **Breaking:** Python: `lpdfio-lpdf` is now `lpdf`. Run `pip install lpdf`. The module is still `lpdf`, so only the requirement changes
+- **Breaking:** Python: `lpdfio-lpdf` is now `lpdfdev-lpdf`, from version 0.42.1. Run `pip install lpdfdev-lpdf`. The module is still `lpdf`, so only the requirement changes
 - **Breaking:** PHP: `lpdfio/lpdf` is now `lpdfdev/lpdf`. Run `composer require lpdfdev/lpdf`. The `Lpdf` namespace is unchanged
 - **Breaking:** Java: `io.lpdf:lpdf` is now `dev.lpdf:lpdf`, and the package `io.lpdf` is now `dev.lpdf`. Change the dependency, and every `import io.lpdf` to `import dev.lpdf`
 - .NET: no change. The package is still `Lpdf` on NuGet, with the same namespaces
 
 ### VS Code extension
-- **Breaking:** `lpdfio.lpdf` is now `lpdfdev.lpdf`, on the VS Code Marketplace and on Open VSX. Updating `lpdfio.lpdf` installs it
+- **Breaking:** `lpdfio.lpdf` is now `lpdfdev.lpdf-vscode`, on the VS Code Marketplace and on Open VSX. Updating `lpdfio.lpdf` installs it
 
 ### Agent skill
 - The agent skill installs from [lpdfdev/lpdf-skills](https://github.com/lpdfdev/lpdf-skills) with `gh skill install lpdfdev/lpdf-skills lpdf` or `npx skills add lpdfdev/lpdf-skills --skill lpdf`, and names the new packages and lpdf.dev in what it writes
